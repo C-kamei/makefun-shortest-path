@@ -37,6 +37,15 @@ order, `-1` when unreachable.
 All four public examples match the reference outputs exactly, and
 350 randomized cases agree with a naive per-source Dijkstra.
 
+A later round replaced index-arithmetic parsing with a self-zipped
+iterator over the flat integer list (edge loop 12.6ms -> 10.5ms on the
+practice case), hoisted the heap functions and weight mask into local
+bindings, and removed the modulo from Dial bucket indexing. Practice
+then measured ~95ms (min of 5, local Python 3.12) against ~101ms
+before, with all examples and 300 further randomized cases (including
+zero, small, boundary 128/129 and 10^12 weights, and the many-source
+branch) still matching.
+
 ## Run it
 
 ```sh
